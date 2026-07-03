@@ -33,9 +33,18 @@ h1 {
 }
 
 .input-section {
+    margin-bottom: 30px;
+}
+
+.input-row {
     display: flex;
     gap: 10px;
-    margin-bottom: 30px;
+    margin-bottom: 12px;
+}
+
+.date-time-row {
+    display: flex;
+    gap: 10px;
 }
 
 .task-input {
@@ -49,6 +58,24 @@ h1 {
 }
 
 .task-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 8px rgba(102, 126, 234, 0.2);
+}
+
+.due-date-input,
+.due-time-input {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: border-color 0.3s ease;
+}
+
+.due-date-input:focus,
+.due-time-input:focus {
     outline: none;
     border-color: #667eea;
     box-shadow: 0 0 8px rgba(102, 126, 234, 0.2);
@@ -82,7 +109,7 @@ h1 {
 
 .task-item {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 15px;
     padding: 15px;
     background: #f8f9fa;
@@ -114,19 +141,54 @@ h1 {
     height: 24px;
     cursor: pointer;
     accent-color: #667eea;
+    flex-shrink: 0;
+    margin-top: 3px;
+}
+
+.task-content {
+    flex: 1;
 }
 
 .task-text {
-    flex: 1;
     font-size: 16px;
     font-weight: 700;
     color: #333;
     word-break: break-word;
+    margin-bottom: 8px;
 }
 
 .task-item.completed .task-text {
     text-decoration: line-through;
     color: #999;
+}
+
+.task-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.due-info {
+    color: #ff9800;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.due-info.overdue {
+    color: #ff5252;
+}
+
+.due-info.completed {
+    color: #4caf50;
+}
+
+.timestamp {
+    color: #999;
+    font-size: 12px;
+    font-weight: 500;
 }
 
 .delete-btn {
